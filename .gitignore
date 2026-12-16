@@ -1,0 +1,20 @@
+# Dependencies and build output
+**/node_modules/
+**/target/
+**/dist/
+
+# Local databases
+**/data/*.mv.db
+**/data/*.trace.db
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# dependencies, build-output, and local-db - nothing will be uploaded on Github 

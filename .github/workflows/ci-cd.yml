@@ -1,0 +1,86 @@
+# workflow name visible in github actions tab
+name: Taskflow Fullstack CI/CD pp
+
+on:
+    push:
+        branches: ["main"]
+    pull_request:
+        branches: ["main"]
+
+# handling concurrency: if multiple commits are pushed at once, then old build must be cancelled and latest one must be run
+concurrency:
+    group: ${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    # 1. build and test Spring-Boot Backend
+    build-backend:
+        name: Build & test java backend
+        runs-on: ubuntu-latest
+        # every cmd must run in side taskflow-backend
+        defaults:
+            run:
+                working-directory: ./taskflow-backend
+
+        steps:
+            # a. checkout repo code
+            - name: Checkout Repo Code
+              uses: actions/checkout@v4
+
+            # b. set up jdk 17
+            - name: Setup JDK-17
+              uses: actions/setup-java@v4
+              with:
+                  java-version: "17"
+                  distribution: "temurin" #explain this line
+                  cache: "maven" # maven will cache the dependency so next build created fast
+
+            # c. make maven wrapper exe
+            - name: Make maven wrapper executable
+              run: chmod +x mvnw
+
+            # d. build and test
+            - name: Build jar and Run Unit tests
+              run: ./mvnw clean package -DskipTests=false #explain this line
+
+            # e. upload
+            - name: Upload backend JAR artifact
+              uses: actions/upload-artifact@v4
+              with:
+                  name: taskflow-backend-jar
+                  path: taskflow-backend/target/*.jar # explain this line
+
+            #
+
+    build-frontend:
+        name: Build React Frontend
+        runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: ./taskflow-ui
+
+        steps:
+            # a. checkout user repo
+            - name: Checkout Repo Code
+              uses: actions/checkout@v4
+
+            # b. set up node.js
+            - name: Setup Node.js 20
+              uses: actions/setup-node@v4
+              with:
+                  node-version: "20"
+                  cache: "npm"
+                  cache-dependency-path: taskflow-ui/package-lock.json #explain this line
+
+            # c. install dependencies and build prod bundle
+            - name: Install dependencies and Build production bundle
+              run: |
+                  npm cli
+                  npm run build
+
+            # d. upload frontend dist artifact, save the minified dist folder of react as artifact
+            - name: Upload Frontend dist artifact
+              uses: actions/upload-artifact@v4
+              with:
+                  name: taskflow-frontend-dist
+                  path: taskflow-ui/dist
