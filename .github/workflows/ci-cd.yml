@@ -75,7 +75,7 @@ jobs:
             # c. install dependencies and build prod bundle
             - name: Install dependencies and Build production bundle
               run: |
-                  npm cli
+                  npm ci
                   npm run build
 
             # d. upload frontend dist artifact, save the minified dist folder of react as artifact
