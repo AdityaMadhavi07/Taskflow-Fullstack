@@ -106,7 +106,7 @@ export default function App() {
         </div>
       </div>
 
-      <CreateForms users={users} onRecordCreated={handleRecordCreated} />
+      <CreateForms users={users} onRecordCreated={handleRecordCreated} isSignedIn={Boolean(token)} />
 
       {/* TASKS TABLE (Same as Stage 5C) */}
       <div className="card shadow-sm">
