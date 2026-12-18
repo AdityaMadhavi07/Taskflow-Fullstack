@@ -5,7 +5,7 @@ import axios from 'axios';
 // creating centralized axios instance, so each component need not write full URL 
 const api = axios.create({
     // baseURL: '/api',
-    baseURL: "http://51.20.3.145:8082",
+    baseURL: "http://51.20.3.145:8082/api",
     headers: {
         'Content-Type': 'application/json',
     },
