@@ -17,7 +17,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/auth") // Public auth endpoints
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "http://51.20.3.145:5173")
 public class AuthController {
 
     private final UserRepository userRepository;
